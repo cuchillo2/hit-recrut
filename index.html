@@ -4,8 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <title>HIT-T Togo - Cabinet de Recrutement</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=1.1">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
@@ -33,7 +36,11 @@
                         </div>
                         <div class="input-group">
                             <label for="password">Mot de passe</label>
-                            <input type="password" id="password" required>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" required>
+                                <button type="button" class="toggle-password" data-target="password"
+                                    aria-label="Afficher le mot de passe">👁️</button>
+                            </div>
                         </div>
                         <button type="submit" class="btn-primary" style="width:100%">Se connecter</button>
                         <p id="login-error" class="error-text hidden">Identifiants incorrects.</p>
@@ -45,17 +52,80 @@
                 <div id="register-container-inner" class="hidden">
                     <h2 style="color:var(--color-navy); border-bottom-color:var(--color-navy)">Inscription</h2>
                     <form id="register-form">
-                        <div class="input-group">
-                            <label for="reg-username">Identifiant</label>
-                            <input type="text" id="reg-username" required placeholder="Choisissez un pseudo">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="reg-lastname">Nom</label>
+                                <input type="text" id="reg-lastname" required placeholder="Votre nom">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-firstname">Prénom</label>
+                                <input type="text" id="reg-firstname" required placeholder="Votre prénom">
+                            </div>
                         </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="reg-birthdate">Date de naissance</label>
+                                <input type="date" id="reg-birthdate" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-genre">Genre</label>
+                                <select id="reg-genre" required>
+                                    <option value="" disabled selected>Sélectionnez</option>
+                                    <option value="Masculin">Masculin</option>
+                                    <option value="Féminin">Féminin</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="reg-job-status">Situation professionnelle</label>
+                                <select id="reg-job-status" required>
+                                    <option value="" disabled selected>Sélectionnez</option>
+                                    <option value="Étudiant">Étudiant</option>
+                                    <option value="En recherche d'emploi">En recherche d'emploi</option>
+                                    <option value="Employé">Employé</option>
+                                    <option value="Freelance">Freelance</option>
+                                    <option value="Entrepreneur">Entrepreneur</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-marital-status">Situation matrimoniale</label>
+                                <select id="reg-marital-status" required>
+                                    <option value="" disabled selected>Sélectionnez</option>
+                                    <option value="Célibataire">Célibataire</option>
+                                    <option value="Marié(e)">Marié(e)</option>
+                                    <option value="Divorcé(e)">Divorcé(e)</option>
+                                    <option value="Veuf/Veuve">Veuf/Veuve</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <div class="input-group">
-                            <label for="reg-password">Mot de passe</label>
-                            <input type="password" id="reg-password" required>
+                            <label for="reg-residence">Lieu de résidence</label>
+                            <input type="text" id="reg-residence" required placeholder="Ville, Quartier">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="reg-username">Identifiant (Pseudo)</label>
+                                <input type="text" id="reg-username" required placeholder="Choisissez un pseudo">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-password">Mot de passe</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="reg-password" required>
+                                    <button type="button" class="toggle-password" data-target="reg-password"
+                                        aria-label="Afficher le mot de passe">👁️</button>
+                                </div>
+                            </div>
                         </div>
                         <button type="submit" class="btn-primary" style="width:100%">Créer mon compte</button>
                         <p id="register-error" class="error-text hidden">Ce compte existe déjà.</p>
-                        <p id="register-success" class="feedback-msg hidden" style="color:#4CAF50">Vous êtes inscrit avec succès !</p>
+                        <p id="register-success" class="feedback-msg hidden" style="color:#4CAF50">Vous êtes inscrit
+                            avec succès !</p>
                         <button type="button" id="go-to-login-btn" class="btn-outline-navy mt-3"
                             style="width:100%; border:none">Déjà membre ? Se connecter</button>
                     </form>
@@ -238,15 +308,21 @@
                     <h2 class="section-title">À Propos de HIT-T Togo</h2>
                     <div class="about-container">
                         <h3>Notre Mission</h3>
-                        <p>HIT-T Togo (HIT - TECHNOLOGY) est un cabinet de recrutement novateur fondé sur l'excellence et l'accompagnement. Notre objectif principal est de bâtir des ponts solides entre les talents les plus prometteurs et les entreprises togolaises ou internationales en quête d'expertise.</p>
-                        
+                        <p>HIT-T Togo (HIT - TECHNOLOGY) est un cabinet de recrutement novateur fondé sur l'excellence
+                            et l'accompagnement. Notre objectif principal est de bâtir des ponts solides entre les
+                            talents les plus prometteurs et les entreprises togolaises ou internationales en quête
+                            d'expertise.</p>
+
                         <h3>Notre Vision</h3>
-                        <p>Nous croyons fermement que chaque professionnel a une place idéale où il peut s'épanouir. Grâce à notre plateforme modernisée, nous offrons une expérience fluide, rapide et sécurisée pour faciliter les embauches, les stages et le travail en freelance.</p>
-                        
+                        <p>Nous croyons fermement que chaque professionnel a une place idéale où il peut s'épanouir.
+                            Grâce à notre plateforme modernisée, nous offrons une expérience fluide, rapide et sécurisée
+                            pour faciliter les embauches, les stages et le travail en freelance.</p>
+
                         <h3>Pourquoi Nous Choisir ?</h3>
                         <ul>
                             <li><strong>Innovation :</strong> Une plateforme intuitive pour vos candidatures.</li>
-                            <li><strong>Accompagnement :</strong> Des conseils personnalisés pour sublimer votre profil.</li>
+                            <li><strong>Accompagnement :</strong> Des conseils personnalisés pour sublimer votre profil.
+                            </li>
                             <li><strong>Transparence :</strong> Un suivi clair de vos processus de recrutement.</li>
                         </ul>
                     </div>
@@ -256,27 +332,48 @@
                 <section id="contact-section" class="content-section">
                     <h2 class="section-title">Nous Contacter</h2>
                     <div class="contact-container text-center" style="text-align: center;">
-                        <p style="margin-bottom: 2rem;">Une question ? Un besoin spécifique ? Rejoignez-nous directement sur nos plateformes sociales pour échanger avec notre équipe en temps réel !</p>
-                        
+                        <p style="margin-bottom: 2rem;">Une question ? Un besoin spécifique ? Rejoignez-nous directement
+                            sur nos plateformes sociales pour échanger avec notre équipe en temps réel !</p>
+
                         <div class="social-links-grid">
-                            <a href="https://wa.me/" target="_blank" class="social-btn whatsapp-btn" aria-label="WhatsApp">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.128.552 4.133 1.543 5.918L0 24l6.236-1.503c1.723.905 3.655 1.391 5.688 1.391 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zM12.03 21.84c-1.801 0-3.518-.46-5.068-1.332l-.364-.204-3.754.903.921-3.666-.224-.373C2.616 15.655 2.14 13.894 2.14 12.03c0-5.462 4.448-9.911 9.91-9.911 5.461 0 9.911 4.449 9.911 9.91 0 5.463-4.45 9.811-9.931 9.811z" /></svg>
+                            <a href="https://wa.me/" target="_blank" class="social-btn whatsapp-btn"
+                                aria-label="WhatsApp">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.128.552 4.133 1.543 5.918L0 24l6.236-1.503c1.723.905 3.655 1.391 5.688 1.391 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zM12.03 21.84c-1.801 0-3.518-.46-5.068-1.332l-.364-.204-3.754.903.921-3.666-.224-.373C2.616 15.655 2.14 13.894 2.14 12.03c0-5.462 4.448-9.911 9.91-9.911 5.461 0 9.911 4.449 9.911 9.91 0 5.463-4.45 9.811-9.931 9.811z" />
+                                </svg>
                                 <span>WhatsApp</span>
                             </a>
-                            <a href="https://t.me/" target="_blank" class="social-btn telegram-btn" aria-label="Telegram">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
+                            <a href="https://t.me/" target="_blank" class="social-btn telegram-btn"
+                                aria-label="Telegram">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z" />
+                                </svg>
                                 <span>Telegram</span>
                             </a>
-                            <a href="https://instagram.com/" target="_blank" class="social-btn instagram-btn" aria-label="Instagram">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 01-2.88 0 1.44 1.44 0 012.88 0z"/></svg>
+                            <a href="https://instagram.com/" target="_blank" class="social-btn instagram-btn"
+                                aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 01-2.88 0 1.44 1.44 0 012.88 0z" />
+                                </svg>
                                 <span>Instagram</span>
                             </a>
-                            <a href="https://twitter.com/" target="_blank" class="social-btn twitter-btn" aria-label="Twitter">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <a href="https://twitter.com/" target="_blank" class="social-btn twitter-btn"
+                                aria-label="Twitter">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
                                 <span>X (Twitter)</span>
                             </a>
-                            <a href="https://tiktok.com/" target="_blank" class="social-btn tiktok-btn" aria-label="TikTok">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.04.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.8-5.46-.4-2.46.36-5.07 2.05-6.94 1.76-1.95 4.39-2.9 6.94-2.58.12.02.24.05.36.08V8.15c-1.38-.2-2.75-.14-4.08.28-1.15.35-2.18 1.05-2.88 2.01-1.23 1.63-1.42 3.86-.49 5.65.85 1.64 2.5 2.8 4.38 2.99 1.5.15 3.01-.27 4.17-1.18 1.11-.84 1.84-2.09 2.05-3.46.12-.76.14-1.54.14-2.31V.02h-1.55z"/></svg>
+                            <a href="https://tiktok.com/" target="_blank" class="social-btn tiktok-btn"
+                                aria-label="TikTok">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12.525.02c1.31-.02 2.61-.01 3.91-.04.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.8-5.46-.4-2.46.36-5.07 2.05-6.94 1.76-1.95 4.39-2.9 6.94-2.58.12.02.24.05.36.08V8.15c-1.38-.2-2.75-.14-4.08.28-1.15.35-2.18 1.05-2.88 2.01-1.23 1.63-1.42 3.86-.49 5.65.85 1.64 2.5 2.8 4.38 2.99 1.5.15 3.01-.27 4.17-1.18 1.11-.84 1.84-2.09 2.05-3.46.12-.76.14-1.54.14-2.31V.02h-1.55z" />
+                                </svg>
                                 <span>TikTok</span>
                             </a>
                         </div>
@@ -358,7 +455,7 @@
 
                     <div class="form-container mt-4">
                         <h3 style="color:var(--color-navy); margin-bottom:1rem;">Gestion des Utilisateurs</h3>
-                        
+
                         <form id="admin-add-user-form" class="mb-4">
                             <div class="form-row">
                                 <div class="input-group">
@@ -367,7 +464,11 @@
                                 </div>
                                 <div class="input-group">
                                     <label>Mot de passe</label>
-                                    <input type="password" id="admin-new-pass" required>
+                                    <div class="password-wrapper">
+                                        <input type="password" id="admin-new-pass" required>
+                                        <button type="button" class="toggle-password" data-target="admin-new-pass"
+                                            aria-label="Afficher le mot de passe">👁️</button>
+                                    </div>
                                 </div>
                                 <div class="input-group">
                                     <label>Rôle</label>
@@ -390,7 +491,7 @@
             </main>
         </div>
     </div>
-    <script src="app.js"></script>
+    <script src="app.js?v=1.1"></script>
 </body>
 
 </html>

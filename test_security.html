@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Security Toggle</title>
+    <style>
+        .password-wrapper { position: relative; width: 300px; margin: 20px; }
+        input { width: 100%; padding: 10px 40px 10px 10px; box-sizing: border-box; }
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 2px solid red;
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="password-wrapper">
+        <input type="password" id="test-pass" value="password123">
+        <button type="button" class="toggle-password" id="toggle-btn">👁️</button>
+    </div>
+
+    <script>
+        document.getElementById('toggle-btn').addEventListener('click', function() {
+            const input = document.getElementById('test-pass');
+            if (input.type === 'password') {
+                input.type = 'text';
+                this.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                this.textContent = '👁️';
+            }
+        });
+    </script>
+</body>
+</html>
